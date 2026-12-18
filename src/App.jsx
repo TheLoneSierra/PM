@@ -5,7 +5,7 @@ import CreatorPreview from './components/creator/CreatorPreview'
 import {
   AlertTriangle, ArrowLeft, ArrowRight, Bell, CalendarDays, Check, CheckCircle2, ChevronDown,
   ChevronLeft, ChevronRight, Clock3, CreditCard, ExternalLink, Globe2, LayoutDashboard,
-  Eye, LockKeyhole, Mail, Menu, MoreHorizontal, Phone, Plus, Search, ShieldCheck,
+  Eye, LockKeyhole, Mail, MoreHorizontal, Phone, Plus, Search, ShieldCheck,
   UserRound, Users, Video, X,
 } from 'lucide-react'
 
@@ -18,17 +18,6 @@ const paths = {
 
 function Brand({ dark = false }) {
   return <Link className={`brand ${dark ? 'brand-dark' : ''}`} to="/" aria-label="PurpleMerit home"><span className="brand-mark">p</span><span>purplemerit</span></Link>
-}
-
-function PublicHeader() {
-  return <header className="site-header">
-    <Brand />
-    <nav className="public-nav" aria-label="Main navigation">
-      <a href="#how-it-works">Nav 1</a><a href="#features">Nav 2</a><a href="#about">Nav 3</a><a href="#footer">Nav 4</a>
-    </nav>
-    <Link className="button button-dark header-cta" to={paths.auth}>Join as a Creator</Link>
-    <button className="mobile-menu" aria-label="Open menu"><Menu size={20} /></button>
-  </header>
 }
 
 function LandingHeader() {
@@ -57,15 +46,17 @@ function Landing() {
 }
 
 function LandingBackdrop() {
-  return <div className="auth-backdrop" aria-hidden="true">
-    <PublicHeader />
-    <section className="hero-section">
-      <p className="eyebrow">PLACEHOLDER EYEBROW TEXT</p>
-      <h1>Lo-Fi Dummy Headline Goes<br className="desktop-break" /> Here</h1>
-      <p className="hero-copy">Placeholder supporting copy for the dummy landing page. This<br className="desktop-break" /> text stands in for real messaging until content is finalized.</p>
-      <div className="hero-actions"><span className="button button-primary">Get Started</span><span className="button button-outline">Learn More</span></div>
-      <div className="hero-placeholder"><span>IMAGE PLACEHOLDER</span></div>
-    </section>
+  return <div className="auth-backdrop landing-page" aria-hidden="true">
+    <LandingHeader />
+    <main className="landing-main">
+      <section className="hero-section">
+        <p className="eyebrow">PLACEHOLDER EYEBROW TEXT</p>
+        <h1>Lo-Fi Dummy Headline Goes<br className="desktop-break" /> Here</h1>
+        <p className="hero-copy">Placeholder supporting copy for the dummy landing page. This<br className="desktop-break" /> text stands in for real messaging until content is finalized.</p>
+        <div className="hero-actions"><span className="button button-primary">Get Started</span><span className="button button-outline">Learn More</span></div>
+        <div className="hero-placeholder"><span>IMAGE PLACEHOLDER</span></div>
+      </section>
+    </main>
   </div>
 }
 
@@ -177,7 +168,7 @@ function ProfileCompletion() {
   const beginDrag = e => { e.currentTarget.setPointerCapture(e.pointerId); dragRef.current = { x: e.clientX - offset.x, y: e.clientY - offset.y } }
   const moveDrag = e => { if (!dragRef.current) return; setOffset({ x: e.clientX - dragRef.current.x, y: e.clientY - dragRef.current.y }) }
   const endDrag = () => { dragRef.current = null }
-  return <main className="auth-page auth-compact-page"><LandingBackdrop /><div className="auth-scrim" /><section className="profile-complete-card">
+  return <main className={`auth-page auth-compact-page ${cropSource || uploadFailed ? 'has-profile-modal' : ''}`}><LandingBackdrop /><div className="auth-scrim" /><section className="profile-complete-card">
     <h1>Complete your profile</h1><p className="profile-intro">This is how fans will see you.</p>
     <label className={`profile-photo ${photo ? 'has-photo' : ''} ${photoError ? 'has-error' : ''}`} htmlFor="profile-photo-upload" aria-label={photo ? 'Replace profile photo' : 'Add a profile photo'}>{photo ? <img src={photo} alt="Profile preview" /> : <><UserRound size={30} /><span><Plus size={13} /></span></>}</label><input id="profile-photo-upload" className="visually-hidden" type="file" accept="image/png,image/jpeg" onChange={handlePhotoSelect} />
     {photoError && <p className="profile-photo-error" role="alert"><AlertTriangle size={11} />{photoError === 'required' ? 'A profile photo is required' : 'This file is too large. Please use a PNG or JPG under 5MB.'}</p>}
