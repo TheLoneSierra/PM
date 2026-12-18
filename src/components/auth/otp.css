@@ -1,0 +1,115 @@
+/* OTP Verification — scoped to the compact Figma frame. */
+.otp-auth-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  padding: 24px;
+  place-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.otp-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(560px, calc(100vw - 40px));
+  min-height: 384px;
+  padding: 48px;
+  border: 1px solid #e9e8ed;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(27, 25, 38, .13);
+}
+
+.otp-back {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 31px -1px;
+  color: #777;
+}
+
+.otp-copy h1 {
+  margin: 0 0 4px;
+  color: #36343e;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -.2px;
+}
+
+.otp-copy p {
+  margin: 0;
+  color: #676672;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.otp-dialog .otp-row {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.otp-dialog .otp-row input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 56px;
+  border: 1px solid #e5e4e8;
+  border-radius: 5px;
+  background: #fff;
+  color: #36343e;
+  text-align: center;
+  font-size: 18px;
+  outline: none;
+}
+
+.otp-dialog .otp-row input:focus { border-color: #aaa8b2; }
+
+.otp-resend {
+  margin: 28px 0 25px;
+  color: #777681;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.otp-resend button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #55535e;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.otp-verify {
+  display: block;
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 5px;
+  background: #19181d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.otp-verify:disabled { background: #e5e5e7; color: #aaa9b0; cursor: default; }
+.otp-error { margin: 8px 0 -7px; color: #c54949; text-align: center; font-size: 12px; }
+
+@media (max-width: 600px) {
+  .otp-auth-page { padding: 18px; }
+  .otp-dialog { width: min(100%, 560px); padding: 32px 26px; }
+  .otp-back { margin-bottom: 24px; }
+  .otp-dialog .otp-row { gap: 8px; }
+  .otp-dialog .otp-row input { height: clamp(42px, 12vw, 56px); }
+}
